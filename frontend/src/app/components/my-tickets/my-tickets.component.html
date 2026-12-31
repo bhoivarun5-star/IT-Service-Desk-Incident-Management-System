@@ -1,0 +1,444 @@
+<div class="my-tickets-page">
+  <!-- Top My Tickets Banner -->
+  <section class="tickets-hero-banner" aria-label="My Tickets overview">
+    <div class="banner-left">
+      <div class="ticket-medallion" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M21 10V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v3a2 2 0 0 1 0 4v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3a2 2 0 0 1 0-4Zm-9 4.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"
+          />
+        </svg>
+      </div>
+      <div class="banner-copy">
+        <h1>My Tickets</h1>
+        <p>Track and manage all your IT support requests in one place.</p>
+        <div class="title-accent-bar" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="banner-right" aria-hidden="true">
+      <div class="banner-art-mask"></div>
+    </div>
+  </section>
+
+  <!-- 4 Summary KPI Cards -->
+  <section class="kpi-grid" aria-label="Ticket status counts">
+    <button
+      type="button"
+      class="kpi-card kpi-total"
+      [class.selected]="statusFilter() === 'ALL'"
+      (click)="setStatusFilter('ALL')"
+    >
+      <div class="kpi-left">
+        <span class="kpi-icon-circle icon-total" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M21 10V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v3a2 2 0 0 1 0 4v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3a2 2 0 0 1 0-4Z" />
+          </svg>
+        </span>
+        <div class="kpi-text">
+          <span class="kpi-count">{{ summaryData().total }}</span>
+          <span class="kpi-label">Total Tickets</span>
+        </div>
+      </div>
+      <span class="kpi-arrow" aria-hidden="true">&rarr;</span>
+    </button>
+
+    <button
+      type="button"
+      class="kpi-card kpi-resolved"
+      [class.selected]="statusFilter() === 'Resolved'"
+      (click)="setStatusFilter('Resolved')"
+    >
+      <div class="kpi-left">
+        <span class="kpi-icon-circle icon-resolved" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <div class="kpi-text">
+          <span class="kpi-count">{{ summaryData().resolved }}</span>
+          <span class="kpi-label">Resolved</span>
+        </div>
+      </div>
+      <span class="kpi-arrow" aria-hidden="true">&rarr;</span>
+    </button>
+
+    <button
+      type="button"
+      class="kpi-card kpi-in-progress"
+      [class.selected]="statusFilter() === 'In Progress'"
+      (click)="setStatusFilter('In Progress')"
+    >
+      <div class="kpi-left">
+        <span class="kpi-icon-circle icon-in-progress" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <div class="kpi-text">
+          <span class="kpi-count">{{ summaryData().inProgress }}</span>
+          <span class="kpi-label">In Progress</span>
+        </div>
+      </div>
+      <span class="kpi-arrow" aria-hidden="true">&rarr;</span>
+    </button>
+
+    <button
+      type="button"
+      class="kpi-card kpi-open"
+      [class.selected]="statusFilter() === 'Open'"
+      (click)="setStatusFilter('Open')"
+    >
+      <div class="kpi-left">
+        <span class="kpi-icon-circle icon-open" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3 2 20h20L12 3Zm1 13h-2v-2h2v2Zm0-4h-2V8h2v4Z" />
+          </svg>
+        </span>
+        <div class="kpi-text">
+          <span class="kpi-count">{{ summaryData().open }}</span>
+          <span class="kpi-label">Open</span>
+        </div>
+      </div>
+      <span class="kpi-arrow" aria-hidden="true">&rarr;</span>
+    </button>
+  </section>
+
+  <!-- Filter Tabs + Search + Filter Button Row -->
+  <section class="toolbar-row" aria-label="Ticket filters">
+    <div class="filter-tabs">
+      <button
+        type="button"
+        class="filter-tab"
+        [class.active]="statusFilter() === 'ALL'"
+        (click)="setStatusFilter('ALL')"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true">
+          <rect x="4" y="4" width="7" height="7" rx="1.5" />
+          <rect x="13" y="4" width="7" height="7" rx="1.5" />
+          <rect x="4" y="13" width="7" height="7" rx="1.5" />
+          <rect x="13" y="13" width="7" height="7" rx="1.5" />
+        </svg>
+        <span>All Tickets</span>
+      </button>
+
+      <button
+        type="button"
+        class="filter-tab"
+        [class.active]="statusFilter() === 'Open'"
+        (click)="setStatusFilter('Open')"
+      >
+        <span class="dot dot-open" aria-hidden="true"></span>
+        <span>Open</span>
+      </button>
+
+      <button
+        type="button"
+        class="filter-tab"
+        [class.active]="statusFilter() === 'In Progress'"
+        (click)="setStatusFilter('In Progress')"
+      >
+        <span class="dot dot-in-progress" aria-hidden="true"></span>
+        <span>In Progress</span>
+      </button>
+
+      <button
+        type="button"
+        class="filter-tab"
+        [class.active]="statusFilter() === 'Resolved'"
+        (click)="setStatusFilter('Resolved')"
+      >
+        <span class="dot dot-resolved" aria-hidden="true"></span>
+        <span>Resolved</span>
+      </button>
+    </div>
+
+    <div class="toolbar-actions">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+        </svg>
+        <input
+          type="search"
+          [ngModel]="localSearch()"
+          (ngModelChange)="onLocalSearch($event)"
+          placeholder="Search by Ticket ID or Issue Title..."
+          aria-label="Search by Ticket ID or Issue Title"
+        />
+      </div>
+
+      <div class="filter-popover-wrapper">
+        <button
+          type="button"
+          class="filter-trigger-btn"
+          [class.active]="showFilterMenu() || categoryFilter() !== 'ALL' || priorityFilter() !== 'ALL'"
+          (click)="toggleFilterMenu()"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true">
+            <path d="M3 5h18l-7 8v5l-4 2v-7L3 5Z" stroke-linejoin="round" />
+          </svg>
+          <span>Filter</span>
+        </button>
+
+        @if (showFilterMenu()) {
+          <div class="filter-popover">
+            <label>
+              <span>Category</span>
+              <select [ngModel]="categoryFilter()" (ngModelChange)="setCategoryFilter($event)">
+                @for (cat of availableCategories; track cat) {
+                  <option [value]="cat">{{ cat === 'ALL' ? 'All Categories' : cat }}</option>
+                }
+              </select>
+            </label>
+            <label>
+              <span>Priority</span>
+              <select [ngModel]="priorityFilter()" (ngModelChange)="setPriorityFilter($event)">
+                @for (p of availablePriorities; track p) {
+                  <option [value]="p">{{ p === 'ALL' ? 'All Priorities' : p }}</option>
+                }
+              </select>
+            </label>
+            <button type="button" class="reset-filters-btn" (click)="clearExtraFilters()">Reset Filters</button>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Tickets Table Card -->
+  <section class="tickets-table-card" aria-label="My Tickets list">
+    <div class="table-scroll">
+      <table class="tickets-table">
+        <thead>
+          <tr>
+            <th>Ticket ID</th>
+            <th>Issue Title</th>
+            <th>Category</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Created At</th>
+            <th class="actions-col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (ticket of paginatedTickets(); track ticket.ticketCode) {
+            <tr>
+              <td>
+                <span class="ticket-id-pill">{{ ticket.ticketCode }}</span>
+              </td>
+              <td>
+                <div class="title-cell">
+                  <strong class="issue-title">{{ ticket.issueTitle }}</strong>
+                  @if (ticket.description) {
+                    <span class="issue-desc">{{ ticket.description }}</span>
+                  }
+                </div>
+              </td>
+              <td>
+                <div class="category-cell">
+                  <span class="cat-icon" aria-hidden="true">
+                    @switch (categoryKey(ticket.category)) {
+                      @case ('hardware') {
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M6 3h12v4H6V3Zm-2 6h16a2 2 0 0 1 2 2v5h-4v5H6v-5H2v-5a2 2 0 0 1 2-2Zm4 5v5h8v-5H8Z" />
+                        </svg>
+                      }
+                      @case ('software') {
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z" />
+                        </svg>
+                      }
+                      @case ('network') {
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                          <path d="M3 9a13 13 0 0 1 18 0" stroke-linecap="round" />
+                          <path d="M6.5 12.8a8.2 8.2 0 0 1 11 0" stroke-linecap="round" />
+                          <path d="M10 16.5a3.5 3.5 0 0 1 4 0" stroke-linecap="round" />
+                          <circle cx="12" cy="19.5" r="1.2" fill="currentColor" stroke="none" />
+                        </svg>
+                      }
+                      @default {
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                          <rect x="4" y="4" width="16" height="16" rx="3" />
+                        </svg>
+                      }
+                    }
+                  </span>
+                  <span>{{ ticket.category }}</span>
+                </div>
+              </td>
+              <td>
+                <span class="pill-badge" [ngClass]="priorityClass(ticket.priority)">
+                  @if (ticket.priority === 'High') {
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12" aria-hidden="true">
+                      <path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5Z" />
+                    </svg>
+                  } @else if (ticket.priority === 'Medium') {
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12" aria-hidden="true">
+                      <path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5Z" />
+                    </svg>
+                  } @else {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="12" height="12" aria-hidden="true">
+                      <path d="M12 5v14m0 0-5-5m5 5 5-5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  }
+                  <span>{{ ticket.priority }}</span>
+                </span>
+              </td>
+              <td>
+                <span class="pill-badge" [ngClass]="statusClass(ticket.status)">
+                  @if (ticket.status === 'Resolved') {
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13" aria-hidden="true">
+                      <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6Z" />
+                    </svg>
+                  } @else {
+                    <span class="status-ring" aria-hidden="true"></span>
+                  }
+                  <span>{{ ticket.status }}</span>
+                </span>
+              </td>
+              <td class="created-at">
+                <span>{{ formatDatePart(ticket.createdAt) }}</span>
+                <span class="time-sub">{{ formatTimePart(ticket.createdAt) }}</span>
+              </td>
+              <td class="actions-cell">
+                <div class="actions-group">
+                  <button
+                    type="button"
+                    class="view-icon-btn"
+                    (click)="openDetails(ticket)"
+                    [attr.aria-label]="'View ticket ' + ticket.ticketCode"
+                  >
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                      <path
+                        d="M12 5c-5 0-9.27 3.11-11 7 1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7Zm0 11.5A4.5 4.5 0 1 1 16.5 12 4.5 4.5 0 0 1 12 16.5Zm0-7A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5Z"
+                      />
+                    </svg>
+                  </button>
+
+                  <div class="row-menu-wrapper">
+                    <button
+                      type="button"
+                      class="more-dots-btn"
+                      (click)="toggleActionMenu(ticket.id)"
+                      [attr.aria-label]="'More actions for ' + ticket.ticketCode"
+                    >
+                      <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                        <circle cx="12" cy="5.5" r="1.8" />
+                        <circle cx="12" cy="12" r="1.8" />
+                        <circle cx="12" cy="18.5" r="1.8" />
+                      </svg>
+                    </button>
+
+                    @if (openMenuTicketId() === ticket.id) {
+                      <div class="row-action-menu">
+                        <button type="button" (click)="openDetails(ticket)">View Details</button>
+                        <button type="button" (click)="changeStatus(ticket, 'Open')">Mark Open</button>
+                        <button type="button" (click)="changeStatus(ticket, 'In Progress')">Mark In Progress</button>
+                        <button type="button" (click)="changeStatus(ticket, 'Resolved')">Mark Resolved</button>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="empty-row">No tickets match the selected filters.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination Footer -->
+    <div class="table-footer">
+      <span class="showing-text">
+        Showing {{ rangeStart() }} to {{ rangeEnd() }} of {{ filteredTickets().length }} tickets
+      </span>
+
+      <div class="pagination-controls">
+        <button
+          type="button"
+          class="page-btn"
+          [disabled]="currentPage() <= 1"
+          (click)="goToPage(currentPage() - 1)"
+          aria-label="Previous page"
+        >
+          &lsaquo;
+        </button>
+
+        @for (page of pageNumbers(); track page) {
+          <button
+            type="button"
+            class="page-btn"
+            [class.active]="currentPage() === page"
+            (click)="goToPage(page)"
+          >
+            {{ page }}
+          </button>
+        }
+
+        <button
+          type="button"
+          class="page-btn"
+          [disabled]="currentPage() >= totalPages()"
+          (click)="goToPage(currentPage() + 1)"
+          aria-label="Next page"
+        >
+          &rsaquo;
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ticket Details Modal -->
+  @if (selectedTicket(); as detail) {
+    <div class="modal-backdrop" (click)="closeDetails()">
+      <div class="modal-card" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-label="Ticket Details">
+        <div class="modal-header">
+          <div>
+            <span class="ticket-id-pill">{{ detail.ticketCode }}</span>
+            <h3>{{ detail.issueTitle }}</h3>
+          </div>
+          <button type="button" class="close-modal-btn" (click)="closeDetails()" aria-label="Close modal">&times;</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="modal-badges">
+            <span class="pill-badge" [ngClass]="priorityClass(detail.priority)">{{ detail.priority }} Priority</span>
+            <span class="pill-badge" [ngClass]="statusClass(detail.status)">{{ detail.status }}</span>
+            <span class="category-chip">{{ detail.category }}</span>
+          </div>
+
+          <div class="modal-section">
+            <label>Description</label>
+            <p>{{ detail.description || 'No additional description provided.' }}</p>
+          </div>
+
+          @if (detail.attachmentName) {
+            <div class="modal-section">
+              <label>Attachment</label>
+              <p>{{ detail.attachmentName }}</p>
+            </div>
+          }
+
+          <div class="modal-section">
+            <label>Created At</label>
+            <p>{{ formatDatePart(detail.createdAt) }} at {{ formatTimePart(detail.createdAt) }}</p>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <div class="status-quick-actions">
+            <button type="button" class="mini-status-btn" (click)="changeStatus(detail, 'Open')">Open</button>
+            <button type="button" class="mini-status-btn" (click)="changeStatus(detail, 'In Progress')">In Progress</button>
+            <button type="button" class="mini-status-btn primary" (click)="changeStatus(detail, 'Resolved')">Resolve</button>
+          </div>
+          <button type="button" class="modal-close-cta" (click)="closeDetails()">Close</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

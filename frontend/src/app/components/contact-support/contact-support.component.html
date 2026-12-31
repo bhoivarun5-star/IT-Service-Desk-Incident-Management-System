@@ -1,0 +1,310 @@
+<div class="contact-page">
+  <!-- Top Contact Support Banner -->
+  <section class="contact-hero-banner" aria-label="Contact Support overview">
+    <div class="banner-left">
+      <div class="headset-medallion" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M12 3a8 8 0 0 0-8 8v4a3 3 0 0 0 3 3h1v-6H6v-1a6 6 0 1 1 12 0v1h-2v6h1a3 3 0 0 0 3-3v-4a8 8 0 0 0-8-8Zm-1 17h4v-1.5h-4V20Z"
+          />
+        </svg>
+      </div>
+      <div class="banner-copy">
+        <h1>Contact Support</h1>
+        <p>Our IT team is ready to help you. Choose a way to reach us or send us a message.</p>
+        <div class="title-accent-bar" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="banner-right" aria-hidden="true">
+      <div class="banner-art-mask"></div>
+      <div class="glow-bulb-badge">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M9 21h6v-1.5H9V21Zm3-19a7 7 0 0 0-4.3 12.5c.7.6 1.3 1.5 1.3 2.5v1h6v-1c0-1 .6-1.9 1.3-2.5A7 7 0 0 0 12 2Z"
+          />
+        </svg>
+      </div>
+      <div class="speech-bubble">
+        <span>We&apos;re here<br />to help!</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Two-Column Grid -->
+  <div class="contact-grid">
+    <!-- Left Card: Get in Touch -->
+    <section class="touch-card" aria-label="Get in Touch">
+      <div class="card-heading">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M12 3a8 8 0 0 0-8 8v4a3 3 0 0 0 3 3h1v-6H6v-1a6 6 0 1 1 12 0v1h-2v6h1a3 3 0 0 0 3-3v-4a8 8 0 0 0-8-8Zm-1 17h4v-1.5h-4V20Z"
+          />
+        </svg>
+        <h2>Get in Touch</h2>
+      </div>
+
+      @if (callBanner()) {
+        <div class="info-toast">{{ callBanner() }}</div>
+      }
+
+      <div class="channels-grid">
+        <!-- Create a Support Ticket -->
+        <div class="channel-card ch-ticket">
+          <div class="channel-top">
+            <span class="channel-circle circle-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" />
+              </svg>
+            </span>
+            <div class="channel-copy">
+              <h3>Create a Support Ticket</h3>
+              <p>Submit a new request for IT assistance.</p>
+            </div>
+          </div>
+          <button type="button" class="channel-btn btn-blue" (click)="onCreateTicket()">
+            <span>Create Ticket</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+
+        <!-- Call Support -->
+        <div class="channel-card ch-call">
+          <div class="channel-top">
+            <span class="channel-circle circle-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"
+                />
+              </svg>
+            </span>
+            <div class="channel-copy">
+              <h3>Call Support</h3>
+              <p class="phone-line">+91 98765 43210</p>
+              <p>(9 AM &ndash; 6 PM, Mon&ndash;Fri)</p>
+            </div>
+          </div>
+          <button type="button" class="channel-btn btn-green" (click)="onCallNow()">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true">
+              <path
+                d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"
+              />
+            </svg>
+            <span>Call Now</span>
+          </button>
+        </div>
+
+        <!-- Email Support -->
+        <div class="channel-card ch-email">
+          <div class="channel-top">
+            <span class="channel-circle circle-purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z" />
+              </svg>
+            </span>
+            <div class="channel-copy">
+              <h3>Email Support</h3>
+              <p>Send us an email and we&apos;ll get back to you.</p>
+            </div>
+          </div>
+          <button type="button" class="channel-btn btn-purple" (click)="onEmailUs()">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true">
+              <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z" />
+            </svg>
+            <span>Email Us</span>
+          </button>
+        </div>
+
+        <!-- Live Chat -->
+        <div class="channel-card ch-chat">
+          <div class="channel-top">
+            <span class="channel-circle circle-orange" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M4 4h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8l-4 3v-3H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm15 5h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v3l-4-3h-4"
+                />
+              </svg>
+            </span>
+            <div class="channel-copy">
+              <h3>Live Chat</h3>
+              <p>Chat with our support team in real-time.</p>
+            </div>
+          </div>
+          <button type="button" class="channel-btn btn-orange" (click)="openLiveChat()">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true">
+              <path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8l-4 3V6a2 2 0 0 1 2-2Z" />
+            </svg>
+            <span>Start Chat</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Support Hours Bar -->
+      <div class="support-hours-bar">
+        <div class="hours-item">
+          <span class="hours-icon-info" aria-hidden="true">i</span>
+          <div>
+            <strong>Support Hours</strong>
+            <span>Monday &ndash; Friday: 9:00 AM &ndash; 6:00 PM &nbsp;|&nbsp; 24/7 for Critical Issues</span>
+          </div>
+        </div>
+
+        <div class="hours-item">
+          <svg class="hours-phone-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"
+            />
+          </svg>
+          <div>
+            <strong>Need Immediate Help?</strong>
+            <span>Call: +91 98765 43210</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Card: Send Us a Message -->
+    <section class="message-card" aria-label="Send Us a Message">
+      <div class="card-heading">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="send-head-icon" aria-hidden="true">
+          <path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2 .01 7Z" />
+        </svg>
+        <h2>Send Us a Message</h2>
+      </div>
+
+      @if (successMessage()) {
+        <div class="alert-success" role="status">{{ successMessage() }}</div>
+      }
+
+      @if (errorMessage()) {
+        <div class="alert-error" role="alert">{{ errorMessage() }}</div>
+      }
+
+      <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="message-form" novalidate>
+        <div class="field-group">
+          <label for="support-subject">Subject <span class="req">*</span></label>
+          <div class="select-wrapper" [class.invalid]="isFieldInvalid('subject')">
+            <select
+              id="support-subject"
+              formControlName="subject"
+              [class.placeholder-selected]="!contactForm.controls.subject.value"
+            >
+              <option value="" disabled>Select a subject</option>
+              @for (subj of subjects; track subj) {
+                <option [value]="subj">{{ subj }}</option>
+              }
+            </select>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          @if (isFieldInvalid('subject')) {
+            <span class="field-error">Please select a subject.</span>
+          }
+        </div>
+
+        <div class="field-group">
+          <label for="support-message">Message <span class="req">*</span></label>
+          <textarea
+            #messageInput
+            id="support-message"
+            rows="5"
+            formControlName="message"
+            placeholder="Type your message here..."
+            [class.invalid]="isFieldInvalid('message')"
+          ></textarea>
+          @if (isFieldInvalid('message')) {
+            <span class="field-error">Please enter a message (at least 5 characters).</span>
+          }
+        </div>
+
+        <div class="field-group">
+          <label>Attachment (Optional)</label>
+          <input
+            #fileInput
+            type="file"
+            hidden
+            accept="image/*,.pdf,.doc,.docx,.txt,.log"
+            (change)="onFileSelected($event)"
+          />
+          <div
+            class="upload-dropzone"
+            role="button"
+            tabindex="0"
+            [class.drag-over]="isDragOver()"
+            (click)="fileInput.click()"
+            (keydown.enter)="fileInput.click()"
+            (keydown.space)="fileInput.click()"
+            (dragover)="onDragOver($event)"
+            (dragleave)="onDragLeave($event)"
+            (drop)="onDrop($event)"
+          >
+            @if (selectedFile(); as file) {
+              <div class="selected-file">
+                <div>
+                  <strong>{{ file.name }}</strong>
+                  <span>{{ formatFileSize(file.size) }}</span>
+                </div>
+                <button type="button" class="remove-btn" (click)="removeFile($event)">Remove</button>
+              </div>
+            } @else {
+              <div class="upload-prompt">
+                <span class="cloud-circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96ZM14 13v4h-4v-4H7l5-5 5 5h-3Z"
+                    />
+                  </svg>
+                </span>
+                <p>Drag &amp; drop files or <span class="browse-link">Browse</span></p>
+                <span class="max-note">(Max 10MB)</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <button type="submit" class="send-message-btn" [disabled]="isSubmitting()">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
+            <path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2 .01 7Z" />
+          </svg>
+          <span>{{ isSubmitting() ? 'Sending...' : 'Send Message' }}</span>
+        </button>
+      </form>
+    </section>
+  </div>
+
+  <!-- Live Chat Modal -->
+  @if (showLiveChat()) {
+    <div class="chat-backdrop" (click)="closeLiveChat()">
+      <div class="chat-modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-label="Live Support Chat">
+        <div class="chat-header">
+          <div>
+            <strong>IT Support Live Chat</strong>
+            <span>Online &bull; Typical reply &lt; 2 mins</span>
+          </div>
+          <button type="button" (click)="closeLiveChat()" aria-label="Close chat">&times;</button>
+        </div>
+
+        <div class="chat-messages">
+          @for (msg of chatMessages(); track $index) {
+            <div class="chat-bubble" [class.user]="msg.sender === 'user'">
+              <p>{{ msg.text }}</p>
+              <span>{{ msg.time }}</span>
+            </div>
+          }
+        </div>
+
+        <form class="chat-input-row" (ngSubmit)="sendChatReply()">
+          <input
+            type="text"
+            [ngModel]="chatDraft()"
+            (ngModelChange)="chatDraft.set($event)"
+            name="chatDraft"
+            placeholder="Type your message..."
+          />
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+  }
+</div>

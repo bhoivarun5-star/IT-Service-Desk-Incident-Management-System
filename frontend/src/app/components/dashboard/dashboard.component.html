@@ -1,0 +1,601 @@
+<div class="portal-layout" [class.sidebar-collapsed]="sidebarCollapsed()">
+  <!-- Left Dark Navy Sidebar -->
+  <aside class="sidebar" aria-label="Primary navigation">
+    <div class="sidebar-top">
+      <div class="sidebar-brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <path
+              d="M15 34v-4c0-9.39 7.61-17 17-17s17 7.61 17 17v4"
+              stroke="url(#sideLogoGrad)"
+              stroke-width="4.2"
+              stroke-linecap="round"
+            />
+            <rect x="10.5" y="29" width="7" height="14" rx="3.5" fill="url(#sideLogoGrad)" />
+            <rect x="46.5" y="29" width="7" height="14" rx="3.5" fill="url(#sideLogoGrad)" />
+            <path
+              d="M50 42c0 6.5-5.5 10.5-13 10.5h-3.5"
+              stroke="url(#sideLogoGrad)"
+              stroke-width="3.6"
+              stroke-linecap="round"
+            />
+            <rect x="30" y="49.5" width="7" height="5" rx="2.5" fill="url(#sideLogoGrad)" />
+            <path
+              d="M32 23.2l1.7-2.2 2.9.8.6 2.7 2.2 1.3 2.6-.9 1.6 2.5-1.9 2.1v2.6l1.9 2.1-1.6 2.5-2.6-.9-2.2 1.3-.6 2.7-2.9.8-1.7-2.2-1.7 2.2-2.9-.8-.6-2.7-2.2-1.3-2.6.9-1.6-2.5 1.9-2.1v-2.6l-1.9-2.1 1.6-2.5 2.6.9 2.2-1.3.6-2.7 2.9-.8 1.7 2.2Z"
+              fill="url(#sideLogoGrad)"
+            />
+            <circle cx="32" cy="31" r="4.2" fill="#061b46" />
+            <defs>
+              <linearGradient id="sideLogoGrad" x1="10" y1="12" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#48c6ff" />
+                <stop offset="1" stop-color="#1782ff" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h2 class="brand-name">IT Service Desk</h2>
+        <p class="brand-sub">&amp; Incident Management<br />System</p>
+      </div>
+
+      <nav class="nav-menu">
+        <button
+          type="button"
+          class="nav-item"
+          [class.active]="activeSection() === 'dashboard'"
+          (click)="setSection('dashboard')"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 3 3 10.5V20a1 1 0 0 0 1 1h5.5v-6h5v6H20a1 1 0 0 0 1-1v-9.5L12 3Z" />
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-item"
+          [class.active]="activeSection() === 'create-ticket'"
+          (click)="setSection('create-ticket')"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2Z" />
+          </svg>
+          <span>Create Ticket</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-item"
+          [class.active]="activeSection() === 'my-tickets'"
+          (click)="setSection('my-tickets')"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M21 10V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v3a2 2 0 0 1 0 4v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3a2 2 0 0 1 0-4Zm-9 4.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"
+            />
+          </svg>
+          <span>My Tickets</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-item"
+          [class.active]="activeSection() === 'knowledge-base'"
+          (click)="setSection('knowledge-base')"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M6 3h11a2 2 0 0 1 2 2v14a1 1 0 0 1-1 1H6.5A2.5 2.5 0 0 1 4 17.5V5a2 2 0 0 1 2-2Zm1 3v9h10V6H7Zm-.5 11a1 1 0 0 0 0 2H17v-2H6.5Z"
+            />
+          </svg>
+          <span>Knowledge Base</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-item"
+          [class.active]="activeSection() === 'contact-support'"
+          (click)="setSection('contact-support')"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 3a8 8 0 0 0-8 8v4a3 3 0 0 0 3 3h1v-6H6v-1a6 6 0 1 1 12 0v1h-2v6h1a3 3 0 0 0 3-3v-4a8 8 0 0 0-8-8Zm-1 17h4v-1.5h-4V20Z"
+            />
+          </svg>
+          <span>Contact Support</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-item"
+          [class.active]="activeSection() === 'profile'"
+          (click)="setSection('profile')"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 4a3.2 3.2 0 1 1-3.2 3.2A3.2 3.2 0 0 1 12 6Zm0 13.4a7.4 7.4 0 0 1-5.4-2.3c.3-2 3.6-3.1 5.4-3.1s5.1 1.1 5.4 3.1a7.4 7.4 0 0 1-5.4 2.3Z"
+            />
+          </svg>
+          <span>Profile</span>
+        </button>
+
+        <button type="button" class="nav-item" (click)="logout()">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5v-2H5V6h5V4Zm7.7 7-3.3-3.3 1.4-1.4L21.5 12l-5.7 5.7-1.4-1.4 3.3-3.3H9v-2h8.7Z"
+            />
+          </svg>
+          <span>Logout</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="glow-laptop" aria-hidden="true">
+        <svg viewBox="0 0 160 110" fill="none">
+          <ellipse cx="80" cy="92" rx="64" ry="10" fill="url(#laptopGlow)" opacity="0.6" />
+          <!-- Laptop Screen -->
+          <rect x="42" y="18" width="76" height="50" rx="5" fill="#0d2f6e" stroke="#4cb8ff" stroke-width="2" />
+          <rect x="47" y="23" width="66" height="40" rx="3" fill="url(#screenGrad)" />
+          <!-- Headset icon on screen -->
+          <path d="M68 44v-2a12 12 0 0 1 24 0v2" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" />
+          <rect x="65" y="42" width="4.5" height="9" rx="2.2" fill="#ffffff" />
+          <rect x="90.5" y="42" width="4.5" height="9" rx="2.2" fill="#ffffff" />
+          <path d="M92 50c0 4-3.5 6-8 6h-3" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+          <!-- Laptop Base -->
+          <path d="M38 69h84l14 17H24l14-17Z" fill="url(#baseGrad)" stroke="#62c3ff" stroke-width="1.2" />
+          <rect x="66" y="77" width="28" height="4" rx="2" fill="#174999" />
+          <defs>
+            <radialGradient id="laptopGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(80 92) scale(64 10)">
+              <stop stop-color="#30a5ff" />
+              <stop offset="1" stop-color="#051436" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="screenGrad" x1="47" y1="23" x2="113" y2="63" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#228dff" />
+              <stop offset="1" stop-color="#0845a6" />
+            </linearGradient>
+            <linearGradient id="baseGrad" x1="24" y1="69" x2="136" y2="86" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#4ba8ff" />
+              <stop offset="1" stop-color="#1c5bc7" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <p class="footer-tagline">We&apos;re here to help!</p>
+    </div>
+  </aside>
+
+  <!-- Right Main Workspace -->
+  <div class="workspace">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="hamburger-btn" (click)="toggleSidebar()" aria-label="Toggle navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <div class="search-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+          </svg>
+          <input
+            type="search"
+            [ngModel]="searchQuery()"
+            (ngModelChange)="onSearchInput($event)"
+            [placeholder]="
+              activeSection() === 'knowledge-base'
+                ? 'Search knowledge base...'
+                : activeSection() === 'contact-support'
+                  ? 'Search for help...'
+                  : activeSection() === 'profile'
+                    ? 'Search anything...'
+                    : 'Search tickets...'
+            "
+            aria-label="Search"
+          />
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="notification-wrapper">
+          <button
+            type="button"
+            class="bell-btn"
+            (click)="toggleNotifications()"
+            aria-label="Notifications"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" stroke-linecap="round" />
+            </svg>
+            @if (notificationCount() > 0) {
+              <span class="bell-badge">{{ notificationCount() }}</span>
+            }
+          </button>
+
+          @if (showNotifications()) {
+            <div class="dropdown-card notifications-dropdown">
+              <h4>Recent Queries</h4>
+              @for (t of tickets().slice(0, 3); track t.ticketCode) {
+                <p><strong>{{ t.ticketCode }}</strong> &mdash; {{ t.issueTitle }} ({{ t.status }})</p>
+              }
+              @for (m of supportMessages().slice(0, 2); track m.id) {
+                <p><strong>Support:</strong> {{ m.subject }}</p>
+              }
+              @if (notificationCount() === 0) {
+                <p>No recent notifications.</p>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="user-menu-wrapper">
+          <button type="button" class="user-profile-btn" (click)="toggleUserMenu()">
+            <span class="user-avatar" aria-hidden="true">{{ initials() }}</span>
+            <span class="user-meta">
+              <span class="user-name">{{ displayName() }}</span>
+              <span class="user-role">{{ displayRole() }}</span>
+            </span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          @if (showUserMenu()) {
+            <div class="dropdown-card user-dropdown">
+              <button type="button" (click)="setSection('profile')">Profile</button>
+              <button type="button" (click)="setSection('my-tickets')">My Tickets</button>
+              <button type="button" class="danger" (click)="logout()">Logout</button>
+            </div>
+          }
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Scroll Area -->
+    <main class="main-content">
+      @if (ticketSuccessMessage()) {
+        <div class="toast-banner toast-success">{{ ticketSuccessMessage() }}</div>
+      }
+
+      @if (activeSection() === 'dashboard') {
+        <!-- Welcome Banner -->
+        <section class="welcome-banner" aria-label="Welcome banner">
+          <div class="banner-left">
+            <h1 class="welcome-heading">
+              Hello, {{ displayName() }}! <span class="wave-emoji" aria-hidden="true">👋</span>
+            </h1>
+            <p class="welcome-subtitle">
+              Welcome to IT Service Desk. Raise a ticket or track your issues with ease.
+            </p>
+            <button type="button" class="banner-cta" (click)="setSection('create-ticket')">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
+                <path
+                  d="M21 10V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v3a2 2 0 0 1 0 4v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3a2 2 0 0 1 0-4Zm-9 5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"
+                />
+              </svg>
+              <span>Create New Ticket</span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+
+          <div class="banner-right" aria-hidden="true">
+            <div class="banner-art-mask"></div>
+            <div class="speech-bubble">
+              <span>Need help?<br />We&apos;re here!</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4 Summary KPI Cards -->
+        <section class="kpi-grid" aria-label="Ticket summary">
+          <button
+            type="button"
+            class="kpi-card kpi-total"
+            [class.selected]="statusFilter() === 'ALL'"
+            (click)="filterByCard('ALL')"
+          >
+            <div class="kpi-left">
+              <span class="kpi-icon-circle icon-total" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M21 10V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v3a2 2 0 0 1 0 4v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3a2 2 0 0 1 0-4Z"
+                  />
+                </svg>
+              </span>
+              <div class="kpi-text">
+                <span class="kpi-count">{{ summary().total }}</span>
+                <span class="kpi-label">Total Tickets</span>
+              </div>
+            </div>
+            <span class="kpi-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+
+          <button
+            type="button"
+            class="kpi-card kpi-resolved"
+            [class.selected]="statusFilter() === 'Resolved'"
+            (click)="filterByCard('Resolved')"
+          >
+            <div class="kpi-left">
+              <span class="kpi-icon-circle icon-resolved" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <div class="kpi-text">
+                <span class="kpi-count">{{ summary().resolved }}</span>
+                <span class="kpi-label">Resolved</span>
+              </div>
+            </div>
+            <span class="kpi-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+
+          <button
+            type="button"
+            class="kpi-card kpi-in-progress"
+            [class.selected]="statusFilter() === 'In Progress'"
+            (click)="filterByCard('In Progress')"
+          >
+            <div class="kpi-left">
+              <span class="kpi-icon-circle icon-in-progress" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <div class="kpi-text">
+                <span class="kpi-count">{{ summary().inProgress }}</span>
+                <span class="kpi-label">In Progress</span>
+              </div>
+            </div>
+            <span class="kpi-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+
+          <button
+            type="button"
+            class="kpi-card kpi-open"
+            [class.selected]="statusFilter() === 'Open'"
+            (click)="filterByCard('Open')"
+          >
+            <div class="kpi-left">
+              <span class="kpi-icon-circle icon-open" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 3 2 20h20L12 3Zm1 13h-2v-2h2v2Zm0-4h-2V8h2v4Z" />
+                </svg>
+              </span>
+              <div class="kpi-text">
+                <span class="kpi-count">{{ summary().open }}</span>
+                <span class="kpi-label">Open</span>
+              </div>
+            </div>
+            <span class="kpi-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+        </section>
+
+        <!-- Lower Split Grid: Recent Tickets & Queries + Side Support Cards -->
+        <section class="lower-grid">
+          <div class="left-stack">
+            <!-- My Recent Tickets -->
+            <div class="tickets-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <svg viewBox="0 0 24 24" fill="currentColor" class="title-ticket-icon" aria-hidden="true">
+                    <path
+                      d="M21 10V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v3a2 2 0 0 1 0 4v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3a2 2 0 0 1 0-4Zm-9 4.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"
+                    />
+                  </svg>
+                  <h3>My Recent Tickets</h3>
+                </div>
+                <button type="button" class="view-all-link" (click)="setSection('my-tickets')">
+                  View All <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+
+              <div class="table-scroll">
+                <table class="tickets-table">
+                  <thead>
+                    <tr>
+                      <th>Ticket ID</th>
+                      <th>Issue Title</th>
+                      <th>Category</th>
+                      <th>Priority</th>
+                      <th>Status</th>
+                      <th>Created At</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (ticket of recentTickets(); track ticket.ticketCode) {
+                      <tr>
+                        <td class="ticket-id">{{ ticket.ticketCode }}</td>
+                        <td class="issue-title">{{ ticket.issueTitle }}</td>
+                        <td>{{ ticket.category }}</td>
+                        <td>
+                          <span class="pill-badge" [ngClass]="priorityClass(ticket.priority)">
+                            {{ ticket.priority }}
+                          </span>
+                        </td>
+                        <td>
+                          <span class="pill-badge" [ngClass]="statusClass(ticket.status)">
+                            {{ ticket.status }}
+                          </span>
+                        </td>
+                        <td class="created-at">
+                          <span>{{ formatDatePart(ticket.createdAt) }}</span>
+                          <span class="time-sub">{{ formatTimePart(ticket.createdAt) }}</span>
+                        </td>
+                      </tr>
+                    } @empty {
+                      <tr>
+                        <td colspan="6" class="empty-row">
+                          No tickets submitted yet. Click &ldquo;Create New Ticket&rdquo; to submit your first query.
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Real Support Queries from Contact Support -->
+            <div class="tickets-card queries-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <svg viewBox="0 0 24 24" fill="currentColor" class="title-ticket-icon" aria-hidden="true">
+                    <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z" />
+                  </svg>
+                  <h3>My Support Queries</h3>
+                </div>
+                <button type="button" class="view-all-link" (click)="setSection('contact-support')">
+                  Send Query <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+
+              @if (filteredSupportMessages().length > 0) {
+                <div class="table-scroll">
+                  <table class="tickets-table">
+                    <thead>
+                      <tr>
+                        <th>Subject</th>
+                        <th>Message</th>
+                        <th>Attachment</th>
+                        <th>Sent At</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (msg of filteredSupportMessages().slice(0, 5); track msg.id) {
+                        <tr>
+                          <td class="ticket-id">{{ msg.subject }}</td>
+                          <td class="issue-title">{{ msg.message }}</td>
+                          <td>{{ msg.attachmentName || '—' }}</td>
+                          <td class="created-at">
+                            <span>{{ formatDatePart(msg.createdAt) }}</span>
+                            <span class="time-sub">{{ formatTimePart(msg.createdAt) }}</span>
+                          </td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              } @else {
+                <p class="empty-queries">
+                  No direct support messages yet. Use &ldquo;Contact Support&rdquo; to send a query to our IT team.
+                </p>
+              }
+            </div>
+          </div>
+
+          <!-- Right: Need Help? & Quick Support Cards -->
+          <div class="side-cards">
+            <div class="support-card help-card">
+              <div class="support-copy">
+                <div class="support-title-row">
+                  <svg viewBox="0 0 24 24" fill="currentColor" class="bolt-icon" aria-hidden="true">
+                    <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" />
+                  </svg>
+                  <h3>Need Help?</h3>
+                </div>
+                <p>Find answers to common issues in our Knowledge Base.</p>
+                <button type="button" class="kb-btn" (click)="setSection('knowledge-base')">
+                  Browse Knowledge Base <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+              <div class="support-illustration" aria-hidden="true">
+                <!-- 3D Stacked Books SVG -->
+                <svg viewBox="0 0 110 110" fill="none">
+                  <!-- Bottom Red Book -->
+                  <path d="M18 76 64 62l28 14-46 14-28-14Z" fill="#ef4444" />
+                  <path d="M18 76v10l28 14V90L18 76Z" fill="#dc2626" />
+                  <path d="M46 90v10l46-14V76L46 90Z" fill="#fee2e2" />
+                  <!-- Middle Yellow Book -->
+                  <path d="M22 57 68 43l28 14-46 14-28-14Z" fill="#fbbf24" />
+                  <path d="M22 57v10l28 14V71L22 57Z" fill="#d97706" />
+                  <path d="M50 71v10l46-14V57L50 71Z" fill="#fef3c7" />
+                  <!-- Top Blue Book -->
+                  <path d="M18 38 64 24l28 14-46 14-28-14Z" fill="#2563eb" />
+                  <path d="M18 38v10l28 14V52L18 38Z" fill="#1d4ed8" />
+                  <path d="M46 52v10l46-14V38L46 52Z" fill="#dbeafe" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="support-card quick-card">
+              <div class="support-copy">
+                <div class="support-title-row">
+                  <svg viewBox="0 0 24 24" fill="currentColor" class="headset-icon" aria-hidden="true">
+                    <path
+                      d="M12 3a8 8 0 0 0-8 8v4a3 3 0 0 0 3 3h1v-6H6v-1a6 6 0 1 1 12 0v1h-2v6h1a3 3 0 0 0 3-3v-4a8 8 0 0 0-8-8Zm-1 17h4v-1.5h-4V20Z"
+                    />
+                  </svg>
+                  <h3>Quick Support</h3>
+                </div>
+                <p>Contact our IT team for immediate assistance.</p>
+                <button type="button" class="support-btn" (click)="setSection('contact-support')">
+                  Contact Support <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+              <div class="support-illustration" aria-hidden="true">
+                <!-- 3D Blue Headset SVG -->
+                <svg viewBox="0 0 110 110" fill="none">
+                  <path
+                    d="M28 58V48c0-15.5 12.1-28 27-28s27 12.5 27 28v10"
+                    stroke="url(#hsBand)"
+                    stroke-width="10"
+                    stroke-linecap="round"
+                  />
+                  <rect x="20" y="50" width="16" height="30" rx="8" fill="url(#hsCup)" />
+                  <rect x="74" y="50" width="16" height="30" rx="8" fill="url(#hsCup)" />
+                  <path d="M80 78c0 11-9 17-22 17h-8" stroke="#1e40af" stroke-width="4" stroke-linecap="round" />
+                  <rect x="44" y="92" width="11" height="6" rx="3" fill="#0f172a" />
+                  <defs>
+                    <linearGradient id="hsBand" x1="28" y1="20" x2="82" y2="58" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#3b82f6" />
+                      <stop offset="1" stop-color="#1d4ed8" />
+                    </linearGradient>
+                    <linearGradient id="hsCup" x1="20" y1="50" x2="36" y2="80" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#2563eb" />
+                      <stop offset="1" stop-color="#0f2c6b" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </section>
+      }
+
+      @if (activeSection() === 'create-ticket') {
+        <app-create-ticket (ticketCreated)="onTicketCreated($event)" />
+      }
+
+      @if (activeSection() === 'my-tickets') {
+        <app-my-tickets
+          [tickets]="tickets()"
+          [summary]="summary()"
+          [externalSearch]="searchQuery()"
+          (statusChange)="onTicketStatusChanged($event)"
+        />
+      }
+
+      @if (activeSection() === 'knowledge-base') {
+        <app-knowledge-base
+          [externalSearch]="searchQuery()"
+          (contactSupportClicked)="setSection('contact-support')"
+        />
+      }
+
+      @if (activeSection() === 'contact-support') {
+        <app-contact-support
+          (createTicketClicked)="setSection('create-ticket')"
+          (messageSent)="loadDashboardData()"
+        />
+      }
+
+      @if (activeSection() === 'profile') {
+        <app-profile />
+      }
+    </main>
+  </div>
+</div>

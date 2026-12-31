@@ -1,0 +1,124 @@
+<app-auth-shell ariaLabel="Sign In to Your Account">
+  <div class="form-header">
+    <div class="header-users-icon" aria-hidden="true">
+      <svg viewBox="0 0 72 48" fill="none">
+        <!-- Outer subtle side silhouettes matching registration card icon style -->
+        <circle cx="17" cy="18" r="5.5" fill="url(#loginIconGrad)" opacity="0.55" />
+        <path
+          d="M8 35c0-4.8 4-8.5 9-8.5 1.8 0 3.5.5 4.8 1.3-1.9 1.9-3 4.4-3 7.2H8Z"
+          fill="url(#loginIconGrad)"
+          opacity="0.55"
+        />
+        <circle cx="55" cy="18" r="5.5" fill="url(#loginIconGrad)" opacity="0.55" />
+        <path
+          d="M64 35H53.2c0-2.8-1.1-5.3-3-7.2 1.3-.8 3-1.3 4.8-1.3 5 0 9 3.7 9 8.5Z"
+          fill="url(#loginIconGrad)"
+          opacity="0.55"
+        />
+        <!-- Center Shield / User Lock Emblem -->
+        <circle cx="36" cy="13.5" r="7.8" fill="url(#loginIconGrad)" />
+        <path
+          d="M21 39c0-7.2 6.7-12.5 15-12.5S51 31.8 51 39H21Z"
+          fill="url(#loginIconGrad)"
+        />
+        <defs>
+          <linearGradient id="loginIconGrad" x1="8" y1="5" x2="64" y2="40" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#228dff" />
+            <stop offset="1" stop-color="#045de9" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <h2 class="form-title">Welcome Back</h2>
+    <p class="form-subtitle">Login to your account</p>
+    <div class="title-underline" aria-hidden="true"></div>
+  </div>
+
+  @if (errorMessage()) {
+    <div class="status-banner status-error" role="alert">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form" novalidate>
+    <!-- Email Address -->
+    <div class="field-wrapper">
+      <div class="input-group" [class.invalid]="isFieldInvalid('email')">
+        <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"
+          />
+        </svg>
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="Email Address"
+          autocomplete="email"
+          aria-label="Email Address"
+        />
+      </div>
+      @if (isFieldInvalid('email')) {
+        <span class="field-error">Please enter a valid email address.</span>
+      }
+    </div>
+
+    <!-- Password -->
+    <div class="field-wrapper">
+      <div class="input-group" [class.invalid]="isFieldInvalid('password')">
+        <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2Zm-7-2a2 2 0 1 1 4 0v2h-4V7Zm2 9.25a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5Z"
+          />
+        </svg>
+        <input
+          [type]="showPassword() ? 'text' : 'password'"
+          formControlName="password"
+          placeholder="Password"
+          autocomplete="current-password"
+          aria-label="Password"
+        />
+        <button
+          type="button"
+          class="visibility-toggle"
+          (click)="togglePasswordVisibility()"
+          [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+        >
+          @if (showPassword()) {
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7Z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          } @else {
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.2 0-10-7-10-7a21.4 21.4 0 0 1 5.06-5.94" />
+              <path d="M9.9 4.24A10.9 10.9 0 0 1 12 4c6.2 0 10 7 10 7a21.7 21.7 0 0 1-2.16 3.19" />
+              <path d="M14.12 14.12a3 3 0 0 1-4.24-4.24" />
+              <path d="m2 2 20 20" stroke-linecap="round" />
+            </svg>
+          }
+        </button>
+      </div>
+      @if (isFieldInvalid('password')) {
+        <span class="field-error">Password is required.</span>
+      }
+    </div>
+
+    <button type="submit" class="primary-btn" [disabled]="isSubmitting()">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
+        <path
+          d="M11 7 9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5Zm9 12h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-8v2h8v14Z"
+        />
+      </svg>
+      <span>{{ isSubmitting() ? 'Signing In...' : 'Login' }}</span>
+    </button>
+  </form>
+
+  <div class="divider">
+    <span>OR</span>
+  </div>
+
+  <p class="switch-prompt">
+    Don&apos;t have an account? <a routerLink="/register" class="switch-link">Create Account</a>
+  </p>
+</app-auth-shell>

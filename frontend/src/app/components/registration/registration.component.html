@@ -1,0 +1,269 @@
+<app-auth-shell ariaLabel="Create Your Account">
+  <div class="form-header">
+    <div class="header-users-icon" aria-hidden="true">
+      <svg viewBox="0 0 72 48" fill="none">
+        <!-- Left Person -->
+        <circle cx="17" cy="18" r="6" fill="url(#userIconGrad)" />
+        <path
+          d="M7 36c0-5.2 4.5-9 10-9 2 0 3.9.5 5.4 1.4-2.1 2-3.4 4.8-3.4 7.6H7Z"
+          fill="url(#userIconGrad)"
+        />
+        <!-- Right Person -->
+        <circle cx="55" cy="18" r="6" fill="url(#userIconGrad)" />
+        <path
+          d="M65 36H53c0-2.8-1.3-5.6-3.4-7.6 1.5-.9 3.4-1.4 5.4-1.4 5.5 0 10 3.8 10 9Z"
+          fill="url(#userIconGrad)"
+        />
+        <!-- Center Person -->
+        <circle cx="36" cy="13.5" r="7.8" fill="url(#userIconGrad)" />
+        <path
+          d="M21 39c0-7.2 6.7-12.5 15-12.5S51 31.8 51 39H21Z"
+          fill="url(#userIconGrad)"
+        />
+        <defs>
+          <linearGradient id="userIconGrad" x1="7" y1="5" x2="65" y2="40" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#228dff" />
+            <stop offset="1" stop-color="#045de9" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <h2 class="form-title">Create Your Account</h2>
+    <p class="form-subtitle">Register to get started</p>
+    <div class="title-underline" aria-hidden="true"></div>
+  </div>
+
+  @if (errorMessage()) {
+    <div class="status-banner status-error" role="alert">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  @if (successMessage()) {
+    <div class="status-banner status-success" role="status">
+      {{ successMessage() }}
+    </div>
+  }
+
+  <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()" class="auth-form" novalidate>
+    <!-- Full Name -->
+    <div class="field-wrapper">
+      <div class="input-group" [class.invalid]="isFieldInvalid('fullName')">
+        <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.42 0-8 2.46-8 5.5V21h16v-1.5c0-3.04-3.58-5.5-8-5.5Z"
+          />
+        </svg>
+        <input
+          type="text"
+          formControlName="fullName"
+          placeholder="Full Name"
+          autocomplete="name"
+          aria-label="Full Name"
+        />
+      </div>
+      @if (isFieldInvalid('fullName')) {
+        <span class="field-error">Please enter your full name (at least 2 characters).</span>
+      }
+    </div>
+
+    <!-- Email Address -->
+    <div class="field-wrapper">
+      <div class="input-group" [class.invalid]="isFieldInvalid('email')">
+        <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"
+          />
+        </svg>
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="Email Address"
+          autocomplete="email"
+          aria-label="Email Address"
+        />
+      </div>
+      @if (isFieldInvalid('email')) {
+        <span class="field-error">Please enter a valid email address.</span>
+      }
+    </div>
+
+    <!-- Mobile Number -->
+    <div class="field-wrapper">
+      <div class="input-group" [class.invalid]="isFieldInvalid('mobileNumber')">
+        <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"
+          />
+        </svg>
+        <input
+          type="tel"
+          formControlName="mobileNumber"
+          placeholder="Mobile Number"
+          autocomplete="tel"
+          maxlength="15"
+          aria-label="Mobile Number"
+        />
+      </div>
+      @if (isFieldInvalid('mobileNumber')) {
+        <span class="field-error">Please enter a valid mobile number (7-15 characters).</span>
+      }
+    </div>
+
+    <!-- Department -->
+    <div class="field-wrapper">
+      <div class="input-group select-group" [class.invalid]="isFieldInvalid('department')">
+        <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v4h3a2 2 0 0 1 2 2v10h-2v-3h-3v3H4Zm3-13h2v2H7V8Zm0 4h2v2H7v-2Zm4-4h2v2h-2V8Zm0 4h2v2h-2v-2Zm5 1h2v2h-2v-2Z"
+          />
+        </svg>
+        <select
+          formControlName="department"
+          aria-label="Department"
+          [class.placeholder-selected]="!registrationForm.controls.department.value"
+        >
+          <option value="" disabled>Department</option>
+          @for (dept of departments(); track dept) {
+            <option [value]="dept">{{ dept }}</option>
+          }
+        </select>
+        <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      @if (isFieldInvalid('department')) {
+        <span class="field-error">Please select your department.</span>
+      }
+    </div>
+
+    <!-- Select Role -->
+    <div class="field-wrapper">
+      <div class="input-group select-group" [class.invalid]="isFieldInvalid('role')">
+        <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M10 4h4a2 2 0 0 1 2 2v1h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4V6a2 2 0 0 1 2-2Zm4 3V6h-4v1h4Z"
+          />
+        </svg>
+        <select
+          formControlName="role"
+          aria-label="Select Role"
+          [class.placeholder-selected]="!registrationForm.controls.role.value"
+        >
+          <option value="" disabled>Select Role</option>
+          @for (role of roles(); track role.value) {
+            <option [value]="role.value">{{ role.label }}</option>
+          }
+        </select>
+        <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      @if (isFieldInvalid('role')) {
+        <span class="field-error">Please select a role.</span>
+      }
+    </div>
+
+    <!-- Password -->
+    <div class="field-wrapper">
+      <div class="input-group" [class.invalid]="isFieldInvalid('password')">
+        <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2Zm-7-2a2 2 0 1 1 4 0v2h-4V7Zm2 9.25a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5Z"
+          />
+        </svg>
+        <input
+          [type]="showPassword() ? 'text' : 'password'"
+          formControlName="password"
+          placeholder="Password"
+          autocomplete="new-password"
+          aria-label="Password"
+        />
+        <button
+          type="button"
+          class="visibility-toggle"
+          (click)="togglePasswordVisibility()"
+          [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+        >
+          @if (showPassword()) {
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7Z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          } @else {
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.2 0-10-7-10-7a21.4 21.4 0 0 1 5.06-5.94" />
+              <path d="M9.9 4.24A10.9 10.9 0 0 1 12 4c6.2 0 10 7 10 7a21.7 21.7 0 0 1-2.16 3.19" />
+              <path d="M14.12 14.12a3 3 0 0 1-4.24-4.24" />
+              <path d="m2 2 20 20" stroke-linecap="round" />
+            </svg>
+          }
+        </button>
+      </div>
+      @if (isFieldInvalid('password')) {
+        <span class="field-error">Password must be at least 8 characters.</span>
+      }
+    </div>
+
+    <!-- Confirm Password -->
+    <div class="field-wrapper">
+      <div class="input-group" [class.invalid]="isFieldInvalid('confirmPassword') || hasPasswordMismatch">
+        <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2Zm-7-2a2 2 0 1 1 4 0v2h-4V7Zm2 9.25a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5Z"
+          />
+        </svg>
+        <input
+          [type]="showConfirmPassword() ? 'text' : 'password'"
+          formControlName="confirmPassword"
+          placeholder="Confirm Password"
+          autocomplete="new-password"
+          aria-label="Confirm Password"
+        />
+        <button
+          type="button"
+          class="visibility-toggle"
+          (click)="toggleConfirmPasswordVisibility()"
+          [attr.aria-label]="showConfirmPassword() ? 'Hide confirm password' : 'Show confirm password'"
+        >
+          @if (showConfirmPassword()) {
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7Z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          } @else {
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.2 0-10-7-10-7a21.4 21.4 0 0 1 5.06-5.94" />
+              <path d="M9.9 4.24A10.9 10.9 0 0 1 12 4c6.2 0 10 7 10 7a21.7 21.7 0 0 1-2.16 3.19" />
+              <path d="M14.12 14.12a3 3 0 0 1-4.24-4.24" />
+              <path d="m2 2 20 20" stroke-linecap="round" />
+            </svg>
+          }
+        </button>
+      </div>
+      @if (isFieldInvalid('confirmPassword')) {
+        <span class="field-error">Please confirm your password.</span>
+      } @else if (hasPasswordMismatch) {
+        <span class="field-error">Passwords do not match.</span>
+      }
+    </div>
+
+    <button type="submit" class="primary-btn" [disabled]="isSubmitting()">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
+        <path
+          d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4Zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6Zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4Z"
+        />
+      </svg>
+      <span>{{ isSubmitting() ? 'Registering...' : 'Register' }}</span>
+    </button>
+  </form>
+
+  <div class="divider">
+    <span>OR</span>
+  </div>
+
+  <p class="switch-prompt">
+    Already have an account? <a routerLink="/login" class="switch-link">Login</a>
+  </p>
+</app-auth-shell>

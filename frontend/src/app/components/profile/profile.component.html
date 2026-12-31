@@ -1,0 +1,427 @@
+<div class="profile-page">
+  <!-- Top My Profile Banner -->
+  <section class="profile-hero-banner" aria-label="My Profile overview">
+    <div class="banner-left">
+      <div class="profile-medallion" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.42 0-8 2.46-8 5.5V21h16v-1.5c0-3.04-3.58-5.5-8-5.5Z"
+          />
+        </svg>
+      </div>
+      <div class="banner-copy">
+        <h1>My Profile</h1>
+        <p>View and update your profile information.</p>
+        <div class="title-accent-bar" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="banner-right" aria-hidden="true">
+      <div class="banner-art-mask"></div>
+      <div class="gear-float-badge">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="m19.4 13 .4-1-.4-1 2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.6h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5 2.1 1.6-.4 1 .4 1-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5L19.4 13ZM12 15a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"
+          />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Two-Column Grid -->
+  <div class="profile-grid">
+    <!-- Left Summary Card -->
+    <aside class="summary-card" aria-label="Profile Summary">
+      <div class="avatar-block">
+        <div class="avatar-circle">
+          @if (avatarPreviewUrl(); as avatarUrl) {
+            <img [src]="avatarUrl" alt="Profile avatar" />
+          } @else {
+            <span>{{ initials() }}</span>
+          }
+          <input #avatarInput type="file" hidden accept="image/*" (change)="onAvatarSelected($event)" />
+          <button
+            type="button"
+            class="camera-btn"
+            (click)="avatarInput.click()"
+            aria-label="Upload profile picture"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15">
+              <path
+                d="M9 3 7.17 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.17L15 3H9Zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10Zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <h2 class="summary-name">{{ displayName() }}</h2>
+        <span class="role-pill">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true">
+            <path d="M10 4h4a2 2 0 0 1 2 2v1h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4V6a2 2 0 0 1 2-2Zm4 3V6h-4v1h4Z" />
+          </svg>
+          <span>{{ displayRole() }}</span>
+        </span>
+      </div>
+
+      <div class="summary-divider"></div>
+
+      <ul class="summary-details">
+        <li>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z" />
+          </svg>
+          <span>{{ profileData().email }}</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"
+            />
+          </svg>
+          <span>{{ profileData().mobileNumber }}</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v4h3a2 2 0 0 1 2 2v10h-2v-3h-3v3H4Zm3-13h2v2H7V8Zm0 4h2v2H7v-2Zm4-4h2v2h-2V8Zm0 4h2v2h-2v-2Zm5 1h2v2h-2v-2Z" />
+          </svg>
+          <span>{{ profileData().department }}</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5Z" />
+          </svg>
+          <span>{{ profileData().location }}</span>
+        </li>
+      </ul>
+
+      <div class="active-status-box">
+        <div class="status-line">
+          <span class="green-dot" aria-hidden="true"></span>
+          <strong>Active</strong>
+        </div>
+        <span class="last-login">Last login: {{ formattedLastLogin() }}</span>
+      </div>
+    </aside>
+
+    <!-- Right Content Area -->
+    <div class="right-column">
+      <!-- Top Tabs -->
+      <nav class="profile-tabs" aria-label="Profile sections">
+        <button
+          type="button"
+          class="tab-btn"
+          [class.active]="activeTab() === 'personal'"
+          (click)="setTab('personal')"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+            <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.42 0-8 2.46-8 5.5V21h16v-1.5c0-3.04-3.58-5.5-8-5.5Z" />
+          </svg>
+          <span>Personal Info</span>
+        </button>
+
+        <button
+          type="button"
+          class="tab-btn"
+          [class.active]="activeTab() === 'account'"
+          (click)="setTab('account')"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+            <path
+              d="m19.4 13 .4-1-.4-1 2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.6h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5 2.1 1.6-.4 1 .4 1-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5L19.4 13ZM12 15a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"
+            />
+          </svg>
+          <span>Account Settings</span>
+        </button>
+
+        <button
+          type="button"
+          class="tab-btn"
+          [class.active]="activeTab() === 'notifications'"
+          (click)="setTab('notifications')"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+            <path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9Zm-4.27 13a2 2 0 0 1-3.46 0" />
+          </svg>
+          <span>Notification Preferences</span>
+        </button>
+
+        <button
+          type="button"
+          class="tab-btn"
+          [class.active]="activeTab() === 'activity'"
+          (click)="setTab('activity')"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" width="16" height="16" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" stroke-linecap="round" />
+            <path d="M3 3v5h5M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Activity Log</span>
+        </button>
+      </nav>
+
+      <!-- Tab 1: Personal Information -->
+      @if (activeTab() === 'personal') {
+        <section class="form-card" aria-label="Personal Information">
+          <div class="card-heading">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.42 0-8 2.46-8 5.5V21h16v-1.5c0-3.04-3.58-5.5-8-5.5Z" />
+            </svg>
+            <h2>Personal Information</h2>
+          </div>
+
+          @if (successMessage()) {
+            <div class="alert-success" role="status">{{ successMessage() }}</div>
+          }
+          @if (errorMessage()) {
+            <div class="alert-error" role="alert">{{ errorMessage() }}</div>
+          }
+
+          <form [formGroup]="profileForm" (ngSubmit)="saveProfile()" class="personal-form" novalidate>
+            <div class="two-col-grid">
+              <div class="field-group">
+                <label for="prof-fullName">Full Name <span class="req">*</span></label>
+                <div class="control-box" [class.invalid]="isFieldInvalid('fullName')">
+                  <svg class="field-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.42 0-8 2.46-8 5.5V21h16v-1.5c0-3.04-3.58-5.5-8-5.5Z" />
+                  </svg>
+                  <input id="prof-fullName" type="text" formControlName="fullName" />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="prof-employeeId">Employee ID</label>
+                <div class="control-box">
+                  <svg class="field-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M4 5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H4Zm3 4h4v6H7V9Zm6 1h5v2h-5v-2Zm0 4h4v2h-4v-2Z" />
+                  </svg>
+                  <input id="prof-employeeId" type="text" formControlName="employeeId" />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="prof-email">Email Address <span class="req">*</span></label>
+                <div class="control-box readonly-box">
+                  <svg class="field-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z" />
+                  </svg>
+                  <input id="prof-email" type="email" formControlName="email" readonly />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="prof-phone">Phone Number</label>
+                <div class="control-box" [class.invalid]="isFieldInvalid('mobileNumber')">
+                  <svg class="field-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"
+                    />
+                  </svg>
+                  <input id="prof-phone" type="tel" formControlName="mobileNumber" maxlength="15" />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="prof-dept">Department</label>
+                <div class="control-box select-box">
+                  <svg class="field-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v4h3a2 2 0 0 1 2 2v10h-2v-3h-3v3H4Zm3-13h2v2H7V8Zm0 4h2v2H7v-2Zm4-4h2v2h-2V8Zm0 4h2v2h-2v-2Zm5 1h2v2h-2v-2Z" />
+                  </svg>
+                  <select id="prof-dept" formControlName="department">
+                    @for (dept of departments; track dept) {
+                      <option [value]="dept">{{ dept }}</option>
+                    }
+                  </select>
+                  <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="prof-designation">Designation</label>
+                <div class="control-box select-box">
+                  <svg class="field-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M10 4h4a2 2 0 0 1 2 2v1h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4V6a2 2 0 0 1 2-2Zm4 3V6h-4v1h4Z" />
+                  </svg>
+                  <select id="prof-designation" formControlName="designation">
+                    @for (des of designations; track des) {
+                      <option [value]="des">{{ des }}</option>
+                    }
+                  </select>
+                  <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group bio-group">
+              <label for="prof-bio">Bio (Optional)</label>
+              <div class="textarea-wrapper">
+                <textarea id="prof-bio" rows="3" maxlength="200" formControlName="bio"></textarea>
+                <span class="char-counter">{{ bioLength() }}/200</span>
+              </div>
+            </div>
+
+            <div>
+              <button type="submit" class="update-btn" [disabled]="isSavingProfile()">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+                  <path d="M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7l-4-4Zm-5 16a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm3-10H5V5h10v4Z" />
+                </svg>
+                <span>{{ isSavingProfile() ? 'Updating...' : 'Update Profile' }}</span>
+              </button>
+            </div>
+          </form>
+        </section>
+      }
+
+      <!-- Tab 2: Account Settings (Location + Change Password) -->
+      @if (activeTab() === 'account') {
+        <section class="form-card" aria-label="Account Settings">
+          <div class="card-heading">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="m19.4 13 .4-1-.4-1 2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.6h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5 2.1 1.6-.4 1 .4 1-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5L19.4 13ZM12 15a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"
+              />
+            </svg>
+            <h2>Account Security &amp; Password</h2>
+          </div>
+
+          @if (passwordSuccess()) {
+            <div class="alert-success" role="status">{{ passwordSuccess() }}</div>
+          }
+          @if (passwordError()) {
+            <div class="alert-error" role="alert">{{ passwordError() }}</div>
+          }
+
+          <form [formGroup]="passwordForm" (ngSubmit)="submitPasswordChange()" class="personal-form" novalidate>
+            <div class="field-group">
+              <label for="cur-pwd">Current Password</label>
+              <div class="control-box">
+                <input id="cur-pwd" type="password" formControlName="currentPassword" placeholder="Enter current password" />
+              </div>
+            </div>
+
+            <div class="two-col-grid">
+              <div class="field-group">
+                <label for="new-pwd">New Password</label>
+                <div class="control-box">
+                  <input id="new-pwd" type="password" formControlName="newPassword" placeholder="Minimum 8 characters" />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="conf-pwd">Confirm New Password</label>
+                <div class="control-box">
+                  <input id="conf-pwd" type="password" formControlName="confirmNewPassword" placeholder="Re-enter new password" />
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <button type="submit" class="update-btn" [disabled]="isChangingPassword()">
+                <span>{{ isChangingPassword() ? 'Updating Password...' : 'Save New Password' }}</span>
+              </button>
+            </div>
+          </form>
+        </section>
+      }
+
+      <!-- Tab 3: Notification Preferences -->
+      @if (activeTab() === 'notifications') {
+        <section class="form-card" aria-label="Notification Preferences">
+          <div class="card-heading">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9Zm-4.27 13a2 2 0 0 1-3.46 0" />
+            </svg>
+            <h2>Notification Preferences</h2>
+          </div>
+
+          @if (successMessage()) {
+            <div class="alert-success" role="status">{{ successMessage() }}</div>
+          }
+
+          <div class="prefs-list">
+            <label class="pref-row">
+              <div>
+                <strong>Email Notifications</strong>
+                <span>Receive support replies and announcements by email.</span>
+              </div>
+              <input type="checkbox" [ngModel]="notifyEmail()" (ngModelChange)="notifyEmail.set($event)" />
+            </label>
+
+            <label class="pref-row">
+              <div>
+                <strong>Ticket Status Updates</strong>
+                <span>Get notified whenever a ticket moves to In Progress or Resolved.</span>
+              </div>
+              <input type="checkbox" [ngModel]="notifyTicketUpdates()" (ngModelChange)="notifyTicketUpdates.set($event)" />
+            </label>
+
+            <label class="pref-row">
+              <div>
+                <strong>SMS Alerts for High Priority Issues</strong>
+                <span>Receive SMS alerts for urgent incident escalations.</span>
+              </div>
+              <input type="checkbox" [ngModel]="notifySms()" (ngModelChange)="notifySms.set($event)" />
+            </label>
+          </div>
+
+          <button type="button" class="update-btn" (click)="savePreferences()" [disabled]="isSavingProfile()">
+            Save Preferences
+          </button>
+        </section>
+      }
+
+      <!-- Tab 4: Activity Log -->
+      @if (activeTab() === 'activity') {
+        <section class="form-card" aria-label="Activity Log">
+          <div class="card-heading">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" stroke-linecap="round" />
+              <path d="M3 3v5h5M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <h2>Recent Account Activity</h2>
+          </div>
+
+          <ul class="activity-list">
+            @for (item of activityEntries(); track item.title) {
+              <li>
+                <div>
+                  <strong>{{ item.title }}</strong>
+                  <span>{{ item.detail }}</span>
+                </div>
+                <span class="activity-time">{{ item.time }}</span>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      <!-- Bottom Change Password Strip -->
+      <section class="password-strip" aria-label="Security shortcut">
+        <div class="strip-left">
+          <div class="shield-lock-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 2 4 5.5v6c0 5.1 3.4 9.7 8 11 4.6-1.3 8-5.9 8-11v-6L12 2Zm3 11.5a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1v-1a2 2 0 1 1 4 0v1a1 1 0 0 1 1 1v3Zm-3.8-4h1.6v-1a.8.8 0 1 0-1.6 0v1Z"
+              />
+            </svg>
+          </div>
+          <div>
+            <h3>Change Password</h3>
+            <p>Keep your account secure with a strong password.</p>
+          </div>
+        </div>
+
+        <button type="button" class="change-pwd-btn" (click)="setTab('account')">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true">
+            <path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2Zm-7-2a2 2 0 1 1 4 0v2h-4V7Z" />
+          </svg>
+          <span>Change Password</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+      </section>
+    </div>
+  </div>
+</div>

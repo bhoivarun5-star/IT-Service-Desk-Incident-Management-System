@@ -1,0 +1,21 @@
+@use '../auth-shell/auth-form';
+
+.auth-form {
+  gap: 13px;
+}
+
+.form-header {
+  margin-bottom: 4px;
+}
+
+.title-underline {
+  margin-bottom: 22px;
+}
+
+.primary-btn {
+  margin-top: 6px;
+}
+
+.divider {
+  margin: 18px 0 14px;
+}

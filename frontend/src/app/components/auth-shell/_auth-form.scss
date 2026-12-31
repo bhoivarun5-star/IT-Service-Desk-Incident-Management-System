@@ -1,0 +1,242 @@
+.form-header {
+  text-align: center;
+}
+
+.header-users-icon {
+  width: 66px;
+  height: 44px;
+  margin: 0 auto 4px;
+
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+}
+
+.form-title {
+  margin: 0 0 3px;
+  font-size: 23px;
+  font-weight: 700;
+  color: #0b1936;
+  letter-spacing: -0.015em;
+}
+
+.form-subtitle {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #475569;
+}
+
+.title-underline {
+  width: 44px;
+  height: 3px;
+  margin: 10px auto 16px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #1b82ff 0%, #3aa3ff 100%);
+}
+
+.status-banner {
+  margin-bottom: 12px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.status-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
+.status-success {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.field-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group {
+  position: relative;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 13px;
+  border: 1px solid #d5e0ee;
+  border-radius: 9px;
+  background: #ffffff;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+
+  &:focus-within {
+    border-color: #1570ef;
+    box-shadow: 0 0 0 3px rgba(21, 112, 239, 0.12);
+  }
+
+  &.invalid {
+    border-color: #dc2626;
+  }
+
+  input,
+  select {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #0f1e3d;
+
+    &::placeholder {
+      color: #5a6679;
+      font-weight: 400;
+    }
+  }
+
+  select {
+    appearance: none;
+    cursor: pointer;
+    padding-right: 22px;
+
+    &.placeholder-selected {
+      color: #5a6679;
+      font-weight: 400;
+    }
+
+    option {
+      color: #0f1e3d;
+    }
+  }
+}
+
+.input-icon {
+  width: 17px;
+  height: 17px;
+  color: #156be6;
+  flex-shrink: 0;
+}
+
+.select-chevron {
+  position: absolute;
+  right: 12px;
+  width: 16px;
+  height: 16px;
+  color: #475569;
+  pointer-events: none;
+}
+
+.visibility-toggle {
+  border: none;
+  background: transparent;
+  padding: 4px;
+  margin-right: -4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.15s ease;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover {
+    color: #156be6;
+  }
+}
+
+.field-error {
+  margin-top: 3px;
+  padding-left: 2px;
+  font-size: 11.5px;
+  color: #dc2626;
+}
+
+.primary-btn {
+  margin-top: 4px;
+  width: 100%;
+  height: 44px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(90deg, #0058d9 0%, #0d7bff 100%);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(8, 102, 235, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.05);
+    box-shadow: 0 10px 24px rgba(8, 102, 235, 0.34);
+    transform: translateY(-1px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.72;
+    cursor: not-allowed;
+  }
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0 11px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748b;
+  letter-spacing: 0.04em;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e2e8f0;
+  }
+}
+
+.switch-prompt {
+  margin: 0;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #334155;
+}
+
+.switch-link {
+  color: #0b64e3;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+
+  &:hover {
+    color: #004bb8;
+  }
+}
